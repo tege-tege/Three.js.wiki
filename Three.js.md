@@ -19,3 +19,5 @@
 ```
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/101/three.min.js"></script>`
 ```
+* WebGLの処理はページの読み込みが終わってから実行
+* [[addEventListener()関数|addEventListener()]]を使ってloadイベントが発生するのを監視させ、ページが読み込み終わったときに実行させたい関数を指定する
