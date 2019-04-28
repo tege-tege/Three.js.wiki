@@ -38,7 +38,6 @@ function init(){
 
 [図](https://qiita.com/tushuhei/items/2509e7e23172ec402110#html-is-%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%90%E3%82%B9)
 
-![構成要素](https://camo.qiitausercontent.com/64eb4ea127ec0df21f8ef1ea0fdaced103bd2808/68747470733a2f2f71696974612d696d6167652d73746f72652e73332e616d617a6f6e6177732e636f6d2f302f31353834302f30343231633265342d386239322d333533352d323631302d3938373163373861613734632e706e67)
 # 3D表示用のJavaScriptを用意
 ## レンダラーの生成
 * WebGLのレンダリングをするためのレンダラーを作成
@@ -93,4 +92,62 @@ const box = new THREE.Mesh(geometry,material);
 //シーンに追加
 scene.add(box);
 ```
+## アニメーション
+* javascriptでアニメーションをさせるには時間経過で関数を呼び続ける必要がある
+* requestAnimationFrame()というグローバルメソッドを使用
+* requestAnimationFrame()は引数として渡された関数を、毎フレーム実行する
 
+```
+// 初回実行
+tick();
+
+function tick() {
+  requestAnimationFrame(tick);
+
+  // アニメーション処理をここに書く
+}
+```
+
+* Three.jsは自動的に画面が更新されないので明示的に命令をかく
+* renderer.render()という命令で更新を支持できる
+```
+// 初回実行
+tick();
+
+function tick() {
+  requestAnimationFrame(tick);
+
+  // アニメーション処理をここに書く
+
+  renderer.render(scene, camera); // レンダリング
+}
+```
+* 立方体が回転するようにする
+```
+// 初回実行
+tick();
+
+function tick() {
+  requestAnimationFrame(tick);
+
+  // アニメーション処理をここに書く
+  box.rotation.y += 0.01;
+  renderer.render(scene, camera); // レンダリング
+}
+
+```
+## Three.jsの基本構造
+### THREE.Sceneクラス
+* 3Dの空間を表すクラス．
+* 3Dのオブジェクトはシーンにadd()メソッドを利用して追加することで表示できる
+
+### THREE.P絵rsぺc地ヴぇCameraクラス
+* 3D空間を撮影するカメラ
+* 視点制御に使う
+* 3D空間のどの視点で撮影しているのかの情報が必要
+
+THREE.WebGLRendererクラス
+* 3D空間のレンダリング
+* レンダリングとはThree.jsで計算した3Dのオブジェクトを画面に表示すること
+* 内部的にはThree.jsがWebGLのAPIを使ってGPUで座標を計算させ画面に表示させている
+* Three.jsではrequestAnimationFrameのタイミングに合わせて，レンダリングを行るように設定する
