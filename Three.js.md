@@ -35,6 +35,7 @@ function init(){
 * **Scene**→撮影する対象となる情景（シーン）
 * **Camera**→情景を撮影する機材
 * **Render**→撮影した映像の現像部分を担っている
+
 [図](https://qiita.com/tushuhei/items/2509e7e23172ec402110#html-is-%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%90%E3%82%B9)
 
 ![構成要素](https://camo.qiitausercontent.com/64eb4ea127ec0df21f8ef1ea0fdaced103bd2808/68747470733a2f2f71696974612d696d6167652d73746f72652e73332e616d617a6f6e6177732e636f6d2f302f31353834302f30343231633265342d386239322d333533352d323631302d3938373163373861613734632e706e67)
