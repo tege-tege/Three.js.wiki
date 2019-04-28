@@ -16,5 +16,6 @@
 ## JSライブラリの読み込み
 * このファイルを読み込むことではじめてThree.jsが利用できる
 * CDN（コンテンツ・デリバリー・ネットワーク）で提供されているURLを使うのが手軽
-`<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/101/three.min.js"></script>`
-
+```
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/101/three.min.js"></script>`
+```
