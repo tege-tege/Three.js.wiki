@@ -21,3 +21,22 @@
 ```
 * WebGLの処理はページの読み込みが終わってから実行
 * [[addEventListener()関数|addEventListener()]]を使ってloadイベントが発生するのを監視させ、ページが読み込み終わったときに実行させたい関数を指定する
+
+```
+<script>
+window.addEventListener('load', init);
+function init(){
+  // 処理
+}
+</script>
+```
+
+## 3D表示用のJavaScriptを用意
+* WebGLのレンダリングをするためのレンダラーを作成
+* Three.WebGLRendererクラスのコンストラクターには引数としてHTMLに配置したcanvas要素を指定し，連携させる
+```
+const renderer = new THREE.WebGLRenderer({
+  canvas: document.querySelector('#myCanvas')
+});
+
+```
