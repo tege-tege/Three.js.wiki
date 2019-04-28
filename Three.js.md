@@ -31,7 +31,13 @@ function init(){
 </script>
 ```
 
-## 3D表示用のJavaScriptを用意
+## 3Dグラフィクスの基本となる構成要素
+* **Scene**→撮影する対象となる情景（シーン）
+* **Camera**→情景を撮影する機材
+* **Render**→撮影した映像の現像部分を担っている
+
+# 3D表示用のJavaScriptを用意
+## レンダラーの生成
 * WebGLのレンダリングをするためのレンダラーを作成
 * Three.WebGLRendererクラスのコンストラクターには引数としてHTMLに配置したcanvas要素を指定し，連携させる
 ```
