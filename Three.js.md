@@ -40,3 +40,48 @@ const renderer = new THREE.WebGLRenderer({
 });
 
 ```
+* setSize()メソッドでサイズを設定
+```
+renderer.setSize(960, 540);
+```
+## シーンを作成
+* 3D空間のこと
+* 3Dオブジェクトや高原などの置き場となる
+
+```
+const scene = new THREE.Scene()
+```
+
+## カメラを作る
+* 3Dでどの視点から撮影するか
+* THREE.PerspectiveCameraクラスのコンストラクターで画角，アスペクト比，描画開始距離，描画終了距離の4つを引数としてとる
+
+```
+// new THREE.PerspectiveCamera(画角, アスペクト比
+const camera = new THREE.PerspectiveCamera(45, 960 / 540);
+```
+## 立方体を作る
+* メッシュという表示オブジェクトを使用して作成
+* メッシュを作るには、ジオメトリ（形状）とマテリアル（素材）の二種類を用意する
+* ジオメトリは頂点情報と面情報を持っている
+* THREE.BoxGeometryは立方体や直方体のような箱状の形状を生成するためのもの
+```
+// new THREE.BoxGeometry(幅, 高さ, 奥行き)
+const geometry = new THREE.BoxGeometry(500, 500, 500);
+```
+* マテリアルは色や質感の情報を持っている
+* THREE.MeshNormalMaterialという適当なカラーを割り振るマテリアルを生成
+```
+const material = new THREE.MeshNormalMaterial();
+
+```
+
+* 作成したジオメトリとマテリアルを使ってメッシュを作る
+* 作成したメッシュをシーンに追加
+```
+//new THREE.Mesh(ジオメトリ，マテリアル)
+const box = new THREE.Mesh(geometry,material);
+//シーンに追加
+scene.add(box);
+```
+
