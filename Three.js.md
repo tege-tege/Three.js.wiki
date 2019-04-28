@@ -6,7 +6,10 @@
 ## canvas要素の用意
 * コンテンツを表示する描画エリア
 * 属性としてid(ID値)を最低限設定
-`<body>
+`
+<body>
   <canvas id="myCanvas"></canvas>
-</body>`
+</body>
+
+`
 
