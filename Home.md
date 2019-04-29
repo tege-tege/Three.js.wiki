@@ -143,52 +143,122 @@ function tick() {
 * 代表的なマテリアル①単色塗りのマテリアル，②画像を使ったマテリアル
 * どちらもTHREE.MeshStandardMaterialクラスを使用するが，コンストラクタの引数に色か画像テクスチャを指定するかで自動的に適したマテリアルになる
 
+## Three.jsのオブジェクトの作成手順
+1. マテリアルの作成
+2. ジオメトリを作成
+3. メッシュを作成
 ```
-// ページの読み込みを待つ
-window.addEventListener('load', init);
-
-// サイズを指定
-const width = 960;
-const height = 540;
-
-function init() {
-  // レンダラーを作成
-  const renderer = new THREE.WebGLRenderer({
-    canvas: document.querySelector('#myCanvas')
-  });
-  renderer.setSize(width, height);
-
-  // シーンを作成
-  const scene = new THREE.Scene();
-
-  // カメラを作成
-  const camera = new THREE.PerspectiveCamera(45, width / height, 1, 10000);
-  camera.position.set(0, 0, +1000);
-
-  // 球体を作成
-  const geometry = new THREE.SphereGeometry(300, 30, 30);
-  const material = new THREE.MeshStandardMaterial({color: 0xFF0000});
-  // メッシュを作成
-  const mesh = new THREE.Mesh(geometry, material);
-  // 3D空間にメッシュを追加
-  scene.add(mesh);
-
-  // 平行光源
-  const directionalLight = new THREE.DirectionalLight(0xFFFFFF);
-  directionalLight.position.set(1, 1, 1);
-  // シーンに追加
-  scene.add(directionalLight);
-
-  tick();
-
-  // 毎フレーム時に実行されるループイベントです
-  function tick() {
-    // メッシュを回転させる
-    mesh.rotation.y += 0.01;
-    // レンダリング
-    renderer.render(scene, camera);
-
-    requestAnimationFrame(tick);
-  }
-}
+// 球体を作成
+const geometry = new THREE.SphereGeometry(300, 30, 30);
+// マテリアルを作成
+const material = new THREE.MeshStandardMaterial({color: 0xFF0000});
+// メッシュを作成
+const mesh = new THREE.Mesh(geometry, material);
+// 3D空間にメッシュを追加
+scene.add(mesh);
 ```
+## ライトを作る
+* ライティングがないと陰影はなく画面が真っ暗と鳴り、3Dの質感がわからない
+* THREE.DirectLightクラスのインスタンスを作成→指定した方向からライトを適用できる
+
+```
+// 平行光源
+const directionalLight = new THREE.DirectionalLight(0xFFFFFF);
+directionalLight.position.set(1, 1, 1);
+// シーンに追加
+scene.add(directionalLight);
+```
+## ライティングについて
+### THREE.DirectLightクラス
+* 平行光源，ライトの位置と方向を指定し平行に到達する光として使用できる
+### THREE.AmbientLightクラス
+* 環境光，降雨間を照らす光として使用
+
+## 画像をマテリアルに使用
+* GPUの制約から2の累乗の高さ・幅である画像のみが利用できる
+```
+// 画像を読み込む
+const loader = new THREE.TextureLoader();
+const texture = loader.load('imgs/earthmap1k.jpg');
+// マテリアルにテクスチャーを設定
+const material = new THREE.MeshStandardMaterial({
+  map: texture
+});
+```
+
+コンパクトにすると
+```
+// マテリアルにテクスチャーを設定
+const material = new THREE.MeshStandardMaterial({
+  map: new THREE.TextureLoader().load('imgs/earthmap1k.jpg')
+});
+```
+
+## ジオメトリ
+* ①の部分を変更すれば任意の形状を設定できる
+```
+// ①ジオメトリを作成
+const geometry = new THREE.SphereGeometry(300, 30, 30);
+// マテリアルを作成
+const material = new THREE.MeshPhongMaterial({color: 0xFF0000});
+// メッシュを作成
+const mesh = new THREE.Mesh(geometry, material);
+// 3D空間にメッシュを追加
+scene.add(mesh);
+```
+## 様々なジオメトリ
+### 球体
+```
+const geometry = new THREE.SphereGeometry( 5, 32, 32 );
+const material = new THREE.MeshBasicMaterial( {color: 0xFF0000} );
+const sphere = new THREE.Mesh( geometry, material );
+scene.add( sphere );
+```
+### 直方体
+```
+const geometry = new THREE.BoxGeometry( 1, 1, 1 );
+const material = new THREE.MeshBasicMaterial( {color: 0xFF0000} );
+const cube = new THREE.Mesh( geometry, material );
+scene.add( cube );
+```
+### 平面
+```
+const geometry = new THREE.PlaneGeometry( 5, 20, 32 );
+const material = new THREE.MeshBasicMaterial( {color: 0xFF0000, side: THREE.DoubleSide} );
+const plane = new THREE.Mesh( geometry, material );
+scene.add( plane );
+```
+
+### 三角錐
+```
+const geometry = new THREE.ConeGeometry( 5, 20, 32 );
+const material = new THREE.MeshBasicMaterial( {color: 0xFF0000} );
+const cone = new THREE.Mesh( geometry, material );
+scene.add( cone );
+```
+
+### 円柱
+```
+const geometry = new THREE.CylinderGeometry( 5, 5, 20, 32 );
+const material = new THREE.MeshBasicMaterial( {color: 0xFF0000} );
+const cylinder = new THREE.Mesh( geometry, material );
+scene.add( cylinder );
+```
+### ドーナツ形状
+```
+const geometry = new THREE.TorusGeometry( 10, 3, 16, 100 );
+const material = new THREE.MeshBasicMaterial( { color: 0xFF0000 } );
+const torus = new THREE.Mesh( geometry, material );
+scene.add( torus );
+```
+## パラメータ
+* width:横幅
+* height:縦幅
+* depth:Cubeにおける奥行き
+* radius:半径．Sphereでは球体の半径で，CubeとCylinderでは底辺の半径
+* segmentsW:横方向の分割数
+* segmentsH:縦方向の分割数
+
+* segmentというパラメーターは2次元表現にはない
+* セグメントというパラメーターは大雑把にいうとポリゴンの細分化の分割数
+* ex)セグメントを増やすと、球体（SphereGeometry）ではより滑らかになる
